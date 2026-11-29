@@ -148,6 +148,11 @@ be within expected values.</p>
 <p>Remove Schema file and clean up code. This allows the program to be more portable.</p>
 <p>Released 10/22/2026</p>
 </dd>
+<dt style="font-weight:bold">0.7.1</dt>
+<dd>
+<p>Update underlying dependencies.</p>
+<p>Released 11/28/2026</p>
+</dd>
 </dl>
 
 ===Documentation===
