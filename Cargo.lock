@@ -1308,7 +1308,6 @@ version = "0.7.1"
 dependencies = [
  "bcheck",
  "calamine",
- "chrono",
  "clap",
  "fastnum",
  "icu_locid",
