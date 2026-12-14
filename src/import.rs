@@ -6,7 +6,7 @@ use calamine::{ Data, open_workbook, Ods, Xlsx, Reader };
 
 
 #[derive(Parser)]
-#[clap(version = "0.5.1", author = "Bryce Campbell", long_about = "import data from file. \r\n\r\nImport is run based on file extension. Supported formats are: \r\n\r\n* JSON (bcheck)\r\n* TSV\r\n* QIF\r\n* Excel (xlsx)\r\n* ODS")]
+#[clap(version = "0.5.2", author = "Bryce Campbell", long_about = "import data from file. \r\n\r\nImport is run based on file extension. Supported formats are: \r\n\r\n* JSON (bcheck)\r\n* TSV\r\n* QIF\r\n* Excel (xlsx)\r\n* ODS")]
 pub struct Import {
 
     #[clap(default_value = "~/.checkbook/register.db")]
@@ -55,7 +55,7 @@ impl Import {
 
 fn qif_transaction_to_transaction(transaction: &QIFTransaction) -> Transaction {
     Transaction::builder()
-    .set_date(&transaction.date.format(&DateFormat::FullYearMonthDay.chrono_str()).to_string())
+    .set_date(&transaction.date.strftime(&DateFormat::FullYearMonthDay.chrono_str()).to_string())
     .set_check_number(transaction.check_number.unwrap_or(0))
     .set_category(&transaction.category.clone().unwrap_or(String::default()))
     .set_vendor(&transaction.vendor)
