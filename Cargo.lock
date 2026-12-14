@@ -1311,6 +1311,7 @@ dependencies = [
  "clap",
  "fastnum",
  "icu_locid",
+ "jiff",
  "qif",
  "rusqlite",
  "shellexpand",
