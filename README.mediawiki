@@ -153,6 +153,11 @@ be within expected values.</p>
 <p>Update underlying dependencies.</p>
 <p>Released 11/28/2026</p>
 </dd>
+<dt style="font-weight:bold">0.7.2</dt>
+<dd>
+<p>Update underlying dependencies.</p>
+<p>Released 12/13/2026</p>
+</dd>
 </dl>
 
 ===Documentation===
