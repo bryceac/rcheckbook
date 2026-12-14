@@ -59,7 +59,7 @@ fn record_to_qif(record: &Record) -> Result<QIFTransaction, TransactionBuildingE
     let format = DateFormat::MonthDayFullYear;
     
     QIFTransaction::builder()
-    .set_date(&record.transaction.date.format(format.chrono_str()).to_string(), &format)
+    .set_date(&record.transaction.date.strftime(format.chrono_str()).to_string(), &format)
     .set_check_number(record.transaction.check_number.unwrap_or(0))
     .set_vendor(&record.transaction.vendor)
     .set_amount(if let TransactionType::Deposit = record.transaction.transaction_type {
@@ -131,7 +131,7 @@ fn create_ods_book(records: Vec<Record>, db: &str) -> WorkBook {
 fn add_record_to_ods_sheet(record: &Record, row_index: u32, db: &str, sheet: &mut Sheet) {
     sheet.set_value(row_index, 0, record.id.clone());
     
-    let date_string = format!("{}", record.transaction.date.format("%Y-%m-%d"));
+    let date_string = format!("{}", record.transaction.date.to_string());
     sheet.set_value(row_index, 1, date_string);
 
     sheet.set_value(row_index, 2, if let Some(check_number) = record.transaction.check_number {
@@ -196,7 +196,7 @@ fn create_xlsx_book(p: &str, records: Vec<Record>, db: &str) -> Result<(), XlsxE
 fn add_record_to_xlsx_sheet(record: &Record, row_index: u32, db: &str, sheet: &mut Worksheet) -> Result<(), XlsxError> {
     sheet.write_string(row_index, 0, &record.id, None)?;
 
-    let date_string = format!("{}", record.transaction.date.format("%Y-%m-%d"));
+    let date_string = format!("{}", record.transaction.date.to_string());
     sheet.write_string(row_index, 1, &date_string, None)?;
 
     let check_number = if let Some(check_number) = record.transaction.check_number {
